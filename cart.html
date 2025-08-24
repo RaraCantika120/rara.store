@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Keranjang Belanja - Rara Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #ffcc00;
+    }
+    #cart-items {
+      margin: 20px auto;
+      max-width: 600px;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid #333;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    #total {
+      text-align: right;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #00ff99;
+    }
+    .checkout-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .checkout-btn:hover {
+      background: #ff3300;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Keranjang Rara Store</h1>
+  
+  <div id="cart-items"></div>
+  <div id="total"></div>
+  
+  <button class="checkout-btn" onclick="checkout()">Checkout via WhatsApp</button>
+  
+  <script src="cart.js"></script>
+</body>
+</html><!-- Tambahkan di bagian NAVBAR -->
+<li><a href="#freefire">🔥 Free Fire</a></li>
+
+<!-- Tambahkan di bawah section Weakly -->
+<section id="freefire" class="content">
+  <h2>🔥 Free Fire</h2>
+  <div class="product">
+    <p>70 Diamond - Rp 10.000</p>
+    <button class="buy-btn" onclick="orderFF('70 Diamond', '10000')">Beli</button>
+  </div>
+  <div class="product">
+    <p>140 Diamond - Rp 20.000</p>
+    <button class="buy-btn" onclick="orderFF('140 Diamond', '20000')">Beli</button>
+  </div>
+  <div class="product">
+    <p>210 Diamond - Rp 30.000</p>
+    <button class="buy-btn" onclick="orderFF('210 Diamond', '30000')">Beli</button>
+  </div>
+  <div class="product">
+    <p>355 Diamond - Rp 50.000</p>
+    <button class="buy-btn" onclick="orderFF('355 Diamond', '50000')">Beli</button>
+  </div>
+</section>
+
+<script>
+  function orderFF(product, price) {
+    let userNumber = prompt("Masukkan nomor WhatsApp Anda:");
+    if (userNumber) {
+      let waUrl = `https://wa.me/${userNumber}?text=Saya ingin beli ${product} (Rp ${price}) Free Fire`;
+      window.open(waUrl, "_blank");
+    }
+  }
+</script>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diamond MLBB</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      padding: 20px; 
+      background: #000;   /* hitam */
+      color: #fff;
+    }
+    h2 { 
+      text-align: center; 
+      margin-bottom: 20px; 
+      color: #FFA500; /* oren muda */
+    }
+    .produk { 
+      background: #111; 
+      padding: 15px; 
+      margin: 10px 0; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 5px rgba(255,165,0,.3); 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center; 
+    }
+    .produk p { 
+      margin: 0; 
+      font-weight: bold; 
+      color: #fff;
+    }
+    button { 
+      padding: 8px 12px; 
+      background: #FFA500; /* oren muda */
+      color: black; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-weight: bold;
+    }
+    button:hover { 
+      background: #ff8c00; /* oren lebih gelap pas hover */
+      color: white;
+    }
+    .popup { 
+      display:none; 
+      position:fixed; 
+      top:0; left:0; right:0; bottom:0; 
+      background:rgba(0,0,0,0.8); 
+      justify-content:center; 
+      align-items:center; 
+    }
+    .popup-content { 
+      background:#111; 
+      padding:20px; 
+      border-radius:10px; 
+      text-align:center; 
+      width: 90%; 
+      max-width:300px; 
+      color:#fff;
+      box-shadow:0 0 10px rgba(255,165,0,0.5);
+    }
+    input { 
+      width: 100%; 
+      padding: 10px; 
+      margin: 10px 0; 
+      border:1px solid #FFA500; 
+      border-radius:5px; 
+      background:#000; 
+      color:#fff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Daftar Diamond MLBB</h2>
+  
+  <!-- LIST DIAMOND -->
+  <div class="produk"><p>3 Diamond - Rp1.100</p><button onclick="openPopup('3 Diamond - Rp1.100')">Beli</button></div>
+  <div class="produk"><p>5 Diamond - Rp1.600</p><button onclick="openPopup('5 Diamond - Rp1.600')">Beli</button></div>
+  <div class="produk"><p>10 Diamond - Rp3.000</p><button onclick="openPopup('10 Diamond - Rp3.000')">Beli</button></div>
+  <div class="produk"><p>12 Diamond - Rp3.600</p><button onclick="openPopup('12 Diamond - Rp3.600')">Beli</button></div>
+  <div class="produk"><p>14 Diamond - Rp4.000</p><button onclick="openPopup('14 Diamond - Rp4.000')">Beli</button></div>
+  <div class="produk"><p>18 Diamond - Rp5.000</p><button onclick="openPopup('18 Diamond - Rp5.000')">Beli</button></div>
+  <div class="produk"><p>19 Diamond - Rp5.381</p><button onclick="openPopup('19 Diamond - Rp5.381')">Beli</button></div>
+  <div class="produk"><p>28 Diamond - Rp8.000</p><button onclick="openPopup('28 Diamond - Rp8.000')">Beli</button></div>
+  <div class="produk"><p>36 Diamond - Rp10.000</p><button onclick="openPopup('36 Diamond - Rp10.000')">Beli</button></div>
+  <div class="produk"><p>44 Diamond - Rp12.000</p><button onclick="openPopup('44 Diamond - Rp12.000')">Beli</button></div>
+  <div class="produk"><p>59 Diamond - Rp16.000</p><button onclick="openPopup('59 Diamond - Rp16.000')">Beli</button></div>
+  <div class="produk"><p>85 Diamond - Rp22.604</p><button onclick="openPopup('85 Diamond - Rp22.604')">Beli</button></div>
+  <div class="produk"><p>88 Diamond - Rp23.450</p><button onclick="openPopup('88 Diamond - Rp23.450')">Beli</button></div>
+  <div class="produk"><p>110 Diamond - Rp29.948</p><button onclick="openPopup('110 Diamond - Rp29.948')">Beli</button></div>
+
+  <!-- POPUP -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <h3>Masukkan No WhatsApp Anda</h3>
+      <input type="text" id="userPhone" placeholder="Contoh: 628xxxxxx">
+      <br>
+      <button onclick="kirimPesan()">Kirim</button>
+      <button style="background:red;color:white;" onclick="closePopup()">Batal</button>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    let produkDipilih = "";
+    let adminNumber = "6281286096883"; // nomor WA admin kamu
+
+    function openPopup(produk) {
+      produkDipilih = produk;
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    function kirimPesan() {
+      let userPhone = document.getElementById("userPhone").value;
+      if(userPhone === ""){
+        alert("Harap isi nomor WhatsApp anda!");
+        return;
+      }
+
+      let pesan = `Halo Admin, saya mau beli: ${produkDipilih}\n\nNomor saya: ${userPhone}`;
+      let url = `https://wa.me/${adminNumber}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+      closePopup();
+    }
+  </script>
+
+</body>
+</html>
